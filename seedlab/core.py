@@ -5,3 +5,6 @@ import json
 from pathlib import Path
 
 WORD_COUNT = 2048
+VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
+VALID_PURPOSES = ("44", "49", "84")
+ENTROPY_BYTES = {words: (words * 11 * 32 // 33) // 8 for words in VALID_WORD_COUNTS}
