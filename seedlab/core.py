@@ -12,3 +12,6 @@ ENTROPY_BYTES = {words: (words * 11 * 32 // 33) // 8 for words in VALID_WORD_COU
 
 def lab_wordlist():
     """Return a deterministic 2048-entry laboratory vocabulary."""
+    return tuple("lab%04d" % index for index in range(WORD_COUNT))
+
+
