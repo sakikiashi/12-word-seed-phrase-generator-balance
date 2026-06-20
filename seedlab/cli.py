@@ -5,3 +5,6 @@ import hashlib
 import json
 import secrets
 import sys
+
+from . import __version__, core
+
