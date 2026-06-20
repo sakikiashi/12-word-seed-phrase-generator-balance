@@ -5,3 +5,6 @@ from pathlib import Path
 
 from seedlab import core
 
+
+class SeedlabCoreTests(unittest.TestCase):
+    def test_deterministic_twelve_word_vector(self):
