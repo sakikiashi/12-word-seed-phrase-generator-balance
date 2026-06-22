@@ -15,3 +15,7 @@ def lab_wordlist():
     return tuple("lab%04d" % index for index in range(WORD_COUNT))
 
 
+def load_wordlist(path=None):
+    if path is None:
+        return lab_wordlist()
+    entries = tuple(
