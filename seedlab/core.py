@@ -19,3 +19,6 @@ def load_wordlist(path=None):
     if path is None:
         return lab_wordlist()
     entries = tuple(
+        line.strip() for line in Path(path).read_text(encoding="utf8").splitlines() if line.strip()
+    )
+    if len(entries) != WORD_COUNT:
