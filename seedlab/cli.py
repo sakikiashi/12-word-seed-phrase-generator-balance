@@ -12,3 +12,6 @@ from . import __version__, core
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="seedlab",
+        description="Offline BIP39 test-vector generator, derivation preview and manifest exporter.",
+    )
+    parser.add_argument("--version", action="version", version="seedlab " + __version__)
