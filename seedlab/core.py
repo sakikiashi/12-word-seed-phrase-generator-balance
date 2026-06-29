@@ -22,3 +22,6 @@ def load_wordlist(path=None):
         line.strip() for line in Path(path).read_text(encoding="utf8").splitlines() if line.strip()
     )
     if len(entries) != WORD_COUNT:
+        raise ValueError("wordlist must contain 2048 entries")
+    if len(set(entries)) != WORD_COUNT:
+        raise ValueError("wordlist entries must be unique")
