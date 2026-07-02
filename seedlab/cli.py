@@ -15,3 +15,7 @@ def build_parser():
         description="Offline BIP39 test-vector generator, derivation preview and manifest exporter.",
     )
     parser.add_argument("--version", action="version", version="seedlab " + __version__)
+    parser.add_argument(
+        "--mode",
+        choices=("generate", "derive", "probe", "inspect", "verify"),
+        default="generate",
