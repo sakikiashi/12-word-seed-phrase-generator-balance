@@ -25,3 +25,7 @@ def load_wordlist(path=None):
         raise ValueError("wordlist must contain 2048 entries")
     if len(set(entries)) != WORD_COUNT:
         raise ValueError("wordlist entries must be unique")
+    return entries
+
+
+def entropy_to_mnemonic(entropy, words=None):
