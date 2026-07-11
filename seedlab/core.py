@@ -29,3 +29,6 @@ def load_wordlist(path=None):
 
 
 def entropy_to_mnemonic(entropy, words=None):
+    words = words or lab_wordlist()
+    if len(words) != WORD_COUNT:
+        raise ValueError("wordlist must contain 2048 entries")
