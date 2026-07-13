@@ -19,3 +19,6 @@ def build_parser():
         "--mode",
         choices=("generate", "derive", "probe", "inspect", "verify"),
         default="generate",
+        help="Execution stage, default generate",
+    )
+    parser.add_argument(
