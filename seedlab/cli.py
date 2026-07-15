@@ -26,3 +26,6 @@ def build_parser():
         help="Mnemonic length in words, default 12",
     )
     parser.add_argument(
+        "--entropy-hex", dest="entropy_hex", default=None,
+        help="32-128 hex chars used as deterministic input entropy",
+    )
