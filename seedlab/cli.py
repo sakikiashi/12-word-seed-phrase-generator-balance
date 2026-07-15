@@ -22,3 +22,7 @@ def build_parser():
         help="Execution stage, default generate",
     )
     parser.add_argument(
+        "--words", type=int, choices=(12, 15, 18, 21, 24), default=12,
+        help="Mnemonic length in words, default 12",
+    )
+    parser.add_argument(
