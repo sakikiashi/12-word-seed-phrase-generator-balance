@@ -32,3 +32,7 @@ def entropy_to_mnemonic(entropy, words=None):
     words = words or lab_wordlist()
     if len(words) != WORD_COUNT:
         raise ValueError("wordlist must contain 2048 entries")
+    bits = len(entropy) * 8
+    if bits not in (128, 160, 192, 224, 256):
+        raise ValueError("entropy must be 16, 20, 24, 28 or 32 bytes")
+    checksum_len = bits // 32
