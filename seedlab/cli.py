@@ -29,3 +29,7 @@ def build_parser():
         "--entropy-hex", dest="entropy_hex", default=None,
         help="32-128 hex chars used as deterministic input entropy",
     )
+    parser.add_argument(
+        "--purpose", default="84",
+        help="Derivation purpose selector (44, 49, 84 or comma list), default 84",
+    )
