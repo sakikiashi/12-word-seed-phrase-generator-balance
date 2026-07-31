@@ -33,3 +33,6 @@ def build_parser():
         "--purpose", default="84",
         help="Derivation purpose selector (44, 49, 84 or comma list), default 84",
     )
+    parser.add_argument(
+        "--account", type=int, default=0,
+        help="Hardened account index, default 0",
