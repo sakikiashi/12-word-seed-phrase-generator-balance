@@ -12,3 +12,6 @@ class SeedlabCoreTests(unittest.TestCase):
         phrase = core.entropy_to_mnemonic(entropy)
         self.assertEqual(len(phrase.split()), 12)
         self.assertEqual(core.mnemonic_to_entropy(phrase), entropy)
+        self.assertEqual(phrase, core.entropy_to_mnemonic(entropy))
+
+    def test_checksum_rejects_tampering(self):
