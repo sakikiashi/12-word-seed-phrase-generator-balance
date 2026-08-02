@@ -15,3 +15,7 @@ class SeedlabCoreTests(unittest.TestCase):
         self.assertEqual(phrase, core.entropy_to_mnemonic(entropy))
 
     def test_checksum_rejects_tampering(self):
+        entropy = bytes.fromhex("101112131415161718191a1b1c1d1e1f")
+        phrase = core.entropy_to_mnemonic(entropy)
+        tokens = phrase.split()
+        tokens[-1] = core.lab_wordlist()[0] if tokens[-1] != core.lab_wordlist()[0] else core.lab_wordlist()[1]
