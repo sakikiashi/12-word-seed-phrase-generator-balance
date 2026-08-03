@@ -19,3 +19,6 @@ class SeedlabCoreTests(unittest.TestCase):
         phrase = core.entropy_to_mnemonic(entropy)
         tokens = phrase.split()
         tokens[-1] = core.lab_wordlist()[0] if tokens[-1] != core.lab_wordlist()[0] else core.lab_wordlist()[1]
+        broken = " ".join(tokens)
+        result = core.validate_phrase(broken)
+        self.assertFalse(result["valid"])
