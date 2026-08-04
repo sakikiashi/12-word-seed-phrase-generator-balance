@@ -36,3 +36,7 @@ def build_parser():
     parser.add_argument(
         "--account", type=int, default=0,
         help="Hardened account index, default 0",
+    )
+    parser.add_argument(
+        "--count", type=int, default=5,
+        help="Addresses per account in range 1..500, default 5",
