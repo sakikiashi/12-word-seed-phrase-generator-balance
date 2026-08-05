@@ -22,3 +22,6 @@ class SeedlabCoreTests(unittest.TestCase):
         broken = " ".join(tokens)
         result = core.validate_phrase(broken)
         self.assertFalse(result["valid"])
+        with self.assertRaises(ValueError):
+            core.mnemonic_to_entropy(broken)
+
