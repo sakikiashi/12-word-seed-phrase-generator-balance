@@ -36,3 +36,6 @@ def entropy_to_mnemonic(entropy, words=None):
     if bits not in (128, 160, 192, 224, 256):
         raise ValueError("entropy must be 16, 20, 24, 28 or 32 bytes")
     checksum_len = bits // 32
+    digest = hashlib.sha256(entropy).digest()
+    combined = int.from_bytes(entropy, "big") << checksum_len
+    combined |= int.from_bytes(digest, "big") >> (256 - checksum_len)
