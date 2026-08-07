@@ -39,3 +39,7 @@ def entropy_to_mnemonic(entropy, words=None):
     digest = hashlib.sha256(entropy).digest()
     combined = int.from_bytes(entropy, "big") << checksum_len
     combined |= int.from_bytes(digest, "big") >> (256 - checksum_len)
+    total_bits = bits + checksum_len
+    indices = []
+    for index in range(total_bits // 11):
+        shift = total_bits - 11 * (index + 1)
