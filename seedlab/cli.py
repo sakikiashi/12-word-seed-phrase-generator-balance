@@ -40,3 +40,6 @@ def build_parser():
     parser.add_argument(
         "--count", type=int, default=5,
         help="Addresses per account in range 1..500, default 5",
+    )
+    parser.add_argument(
+        "--probe", action="store_true",
