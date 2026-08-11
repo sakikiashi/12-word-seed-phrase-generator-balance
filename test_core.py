@@ -25,3 +25,7 @@ class SeedlabCoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.mnemonic_to_entropy(broken)
 
+    def test_supported_lengths_roundtrip(self):
+        for words in core.VALID_WORD_COUNTS:
+            size = core.ENTROPY_BYTES[words]
+            entropy = bytes((index * 7) % 256 for index in range(size))
