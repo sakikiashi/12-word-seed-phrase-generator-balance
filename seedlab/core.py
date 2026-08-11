@@ -43,3 +43,6 @@ def entropy_to_mnemonic(entropy, words=None):
     indices = []
     for index in range(total_bits // 11):
         shift = total_bits - 11 * (index + 1)
+        indices.append((combined >> shift) & 0x7FF)
+    return " ".join(words[idx] for idx in indices)
+
