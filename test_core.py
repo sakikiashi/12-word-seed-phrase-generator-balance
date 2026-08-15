@@ -29,3 +29,6 @@ class SeedlabCoreTests(unittest.TestCase):
         for words in core.VALID_WORD_COUNTS:
             size = core.ENTROPY_BYTES[words]
             entropy = bytes((index * 7) % 256 for index in range(size))
+            phrase = core.entropy_to_mnemonic(entropy)
+            self.assertEqual(len(phrase.split()), words)
+            self.assertEqual(core.mnemonic_to_entropy(phrase), entropy)
