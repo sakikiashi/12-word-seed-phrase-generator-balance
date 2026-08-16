@@ -46,3 +46,6 @@ def entropy_to_mnemonic(entropy, words=None):
         indices.append((combined >> shift) & 0x7FF)
     return " ".join(words[idx] for idx in indices)
 
+
+def mnemonic_to_entropy(phrase, words=None):
+    words = words or lab_wordlist()
