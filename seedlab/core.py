@@ -49,3 +49,7 @@ def entropy_to_mnemonic(entropy, words=None):
 
 def mnemonic_to_entropy(phrase, words=None):
     words = words or lab_wordlist()
+    tokens = phrase.split()
+    if len(tokens) not in VALID_WORD_COUNTS:
+        raise ValueError("unsupported word count")
+    lookup = {word: idx for idx, word in enumerate(words)}
