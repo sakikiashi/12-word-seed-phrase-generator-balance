@@ -43,3 +43,7 @@ def build_parser():
     )
     parser.add_argument(
         "--probe", action="store_true",
+        help="Enable offline balance placeholder lookup flag, default off",
+    )
+    parser.add_argument(
+        "--export", default=None,
