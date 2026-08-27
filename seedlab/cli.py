@@ -47,3 +47,6 @@ def build_parser():
     )
     parser.add_argument(
         "--export", default=None,
+        help="Write JSON manifest to this path without exposing the mnemonic by default",
+    )
+    parser.add_argument(
