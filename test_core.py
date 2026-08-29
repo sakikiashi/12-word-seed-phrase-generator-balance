@@ -36,3 +36,6 @@ class SeedlabCoreTests(unittest.TestCase):
     def test_seed_derivation_is_stable(self):
         phrase = core.entropy_to_mnemonic(bytes(16))
         first = core.derive_seed(phrase)
+        second = core.derive_seed(phrase)
+        self.assertEqual(len(first), 64)
+        self.assertEqual(first, second)
