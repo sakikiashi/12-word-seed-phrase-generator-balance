@@ -39,3 +39,7 @@ class SeedlabCoreTests(unittest.TestCase):
         second = core.derive_seed(phrase)
         self.assertEqual(len(first), 64)
         self.assertEqual(first, second)
+        self.assertNotEqual(first, core.derive_seed(phrase, "alt"))
+
+    def test_purpose_parser_and_derivation(self):
+        self.assertEqual(core.parse_purposes("44,84"), ["44", "84"])
