@@ -43,3 +43,6 @@ class SeedlabCoreTests(unittest.TestCase):
 
     def test_purpose_parser_and_derivation(self):
         self.assertEqual(core.parse_purposes("44,84"), ["44", "84"])
+        with self.assertRaises(ValueError):
+            core.parse_purposes("99")
+        phrase = core.entropy_to_mnemonic(bytes(16))
