@@ -46,3 +46,7 @@ class SeedlabCoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.parse_purposes("99")
         phrase = core.entropy_to_mnemonic(bytes(16))
+        seed = core.derive_seed(phrase)
+        rows = core.derive_fingerprints(seed, "84", account=2, count=3)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["fingerprint"], core.derive_fingerprints(seed, "84", 2, 3)[0]["fingerprint"])
