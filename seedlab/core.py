@@ -53,3 +53,6 @@ def mnemonic_to_entropy(phrase, words=None):
     if len(tokens) not in VALID_WORD_COUNTS:
         raise ValueError("unsupported word count")
     lookup = {word: idx for idx, word in enumerate(words)}
+    value = 0
+    for token in tokens:
+        if token not in lookup:
