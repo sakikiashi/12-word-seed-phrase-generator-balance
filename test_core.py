@@ -50,3 +50,6 @@ class SeedlabCoreTests(unittest.TestCase):
         rows = core.derive_fingerprints(seed, "84", account=2, count=3)
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[0]["fingerprint"], core.derive_fingerprints(seed, "84", 2, 3)[0]["fingerprint"])
+        with self.assertRaises(ValueError):
+            core.derive_fingerprints(seed, "84", count=0)
+
