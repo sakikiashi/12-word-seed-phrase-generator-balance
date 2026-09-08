@@ -56,3 +56,7 @@ class SeedlabCoreTests(unittest.TestCase):
     def test_manifest_hides_mnemonic_until_requested(self):
         phrase = core.entropy_to_mnemonic(bytes(16))
         hidden = core.build_manifest(phrase, ["84"], 0, 2)
+        self.assertNotIn("mnemonic", hidden)
+        self.assertEqual(len(hidden["entries"]), 2)
+        shown = core.build_manifest(phrase, ["84"], 0, 2, include_mnemonic=True, probe=True)
+        self.assertEqual(shown["mnemonic"], phrase)
