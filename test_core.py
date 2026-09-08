@@ -53,3 +53,6 @@ class SeedlabCoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.derive_fingerprints(seed, "84", count=0)
 
+    def test_manifest_hides_mnemonic_until_requested(self):
+        phrase = core.entropy_to_mnemonic(bytes(16))
+        hidden = core.build_manifest(phrase, ["84"], 0, 2)
