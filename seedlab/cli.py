@@ -54,3 +54,6 @@ def build_parser():
         help="Include mnemonic phrase in exported manifest, default off",
     )
     parser.add_argument(
+        "--inspect", default=None,
+        help="Read-only inspection of an existing fixture manifest",
+    )
