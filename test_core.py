@@ -60,3 +60,6 @@ class SeedlabCoreTests(unittest.TestCase):
         self.assertEqual(len(hidden["entries"]), 2)
         shown = core.build_manifest(phrase, ["84"], 0, 2, include_mnemonic=True, probe=True)
         self.assertEqual(shown["mnemonic"], phrase)
+        self.assertTrue(all("probe" in row for row in shown["entries"]))
+
+    def test_export_and_inspect_roundtrip(self):
