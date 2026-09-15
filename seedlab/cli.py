@@ -57,3 +57,7 @@ def build_parser():
         "--inspect", default=None,
         help="Read-only inspection of an existing fixture manifest",
     )
+    return parser
+
+
+def _entropy_from_args(args):
