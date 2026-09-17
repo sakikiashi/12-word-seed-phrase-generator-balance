@@ -56,3 +56,7 @@ def mnemonic_to_entropy(phrase, words=None):
     value = 0
     for token in tokens:
         if token not in lookup:
+            raise ValueError("unknown word in phrase: " + token)
+        value = (value << 11) | lookup[token]
+    total_bits = len(tokens) * 11
+    entropy_bits = total_bits * 32 // 33
