@@ -60,3 +60,6 @@ def mnemonic_to_entropy(phrase, words=None):
         value = (value << 11) | lookup[token]
     total_bits = len(tokens) * 11
     entropy_bits = total_bits * 32 // 33
+    checksum_bits = total_bits - entropy_bits
+    entropy_int = value >> checksum_bits
+    checksum = value & ((1 << checksum_bits) - 1)
