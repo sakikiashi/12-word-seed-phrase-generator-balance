@@ -61,3 +61,6 @@ def build_parser():
 
 
 def _entropy_from_args(args):
+    if args.entropy_hex:
+        raw = bytes.fromhex(args.entropy_hex)
+        expected = core.ENTROPY_BYTES[args.words]
