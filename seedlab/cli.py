@@ -64,3 +64,7 @@ def _entropy_from_args(args):
     if args.entropy_hex:
         raw = bytes.fromhex(args.entropy_hex)
         expected = core.ENTROPY_BYTES[args.words]
+        if len(raw) != expected:
+            raise ValueError("entropy length does not match selected word count")
+        return raw
+    return secrets.token_bytes(core.ENTROPY_BYTES[args.words])
