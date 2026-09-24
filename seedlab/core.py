@@ -63,3 +63,7 @@ def mnemonic_to_entropy(phrase, words=None):
     checksum_bits = total_bits - entropy_bits
     entropy_int = value >> checksum_bits
     checksum = value & ((1 << checksum_bits) - 1)
+    entropy = entropy_int.to_bytes(entropy_bits // 8, "big")
+    expected = int.from_bytes(hashlib.sha256(entropy).digest(), "big") >> (256 - checksum_bits)
+    if checksum != expected:
+        raise ValueError("checksum mismatch")
