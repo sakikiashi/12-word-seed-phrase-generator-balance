@@ -63,3 +63,7 @@ class SeedlabCoreTests(unittest.TestCase):
         self.assertTrue(all("probe" in row for row in shown["entries"]))
 
     def test_export_and_inspect_roundtrip(self):
+        phrase = core.entropy_to_mnemonic(bytes(16))
+        manifest = core.build_manifest(phrase, ["44"], 1, 1, include_mnemonic=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "nested" / "manifest.json"
