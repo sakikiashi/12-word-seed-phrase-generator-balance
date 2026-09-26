@@ -67,3 +67,6 @@ class SeedlabCoreTests(unittest.TestCase):
         manifest = core.build_manifest(phrase, ["44"], 1, 1, include_mnemonic=True)
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "nested" / "manifest.json"
+            core.write_manifest(manifest, target)
+            loaded = json.loads(target.read_text(encoding="utf8"))
+            self.assertEqual(loaded["account"], 1)
