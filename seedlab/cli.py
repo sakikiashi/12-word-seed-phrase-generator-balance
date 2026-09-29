@@ -68,3 +68,6 @@ def _entropy_from_args(args):
             raise ValueError("entropy length does not match selected word count")
         return raw
     return secrets.token_bytes(core.ENTROPY_BYTES[args.words])
+
+
+def _phrase_from_args(args):
