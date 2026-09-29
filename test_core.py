@@ -70,3 +70,7 @@ class SeedlabCoreTests(unittest.TestCase):
             core.write_manifest(manifest, target)
             loaded = json.loads(target.read_text(encoding="utf8"))
             self.assertEqual(loaded["account"], 1)
+            summary = core.inspect_fixture(target)
+            self.assertTrue(summary["has_mnemonic"])
+            self.assertTrue(summary["validation"]["valid"])
+
