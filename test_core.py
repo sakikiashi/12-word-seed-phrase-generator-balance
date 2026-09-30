@@ -74,3 +74,6 @@ class SeedlabCoreTests(unittest.TestCase):
             self.assertTrue(summary["has_mnemonic"])
             self.assertTrue(summary["validation"]["valid"])
 
+
+if __name__ == "__main__":
+    unittest.main()
