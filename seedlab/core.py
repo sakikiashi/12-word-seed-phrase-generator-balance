@@ -70,3 +70,6 @@ def mnemonic_to_entropy(phrase, words=None):
     return entropy
 
 
+def validate_phrase(phrase, words=None):
+    tokens = phrase.split()
+    result = {"word_count": len(tokens), "valid": False, "error": None}
