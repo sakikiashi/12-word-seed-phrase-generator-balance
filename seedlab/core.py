@@ -73,3 +73,7 @@ def mnemonic_to_entropy(phrase, words=None):
 def validate_phrase(phrase, words=None):
     tokens = phrase.split()
     result = {"word_count": len(tokens), "valid": False, "error": None}
+    try:
+        entropy = mnemonic_to_entropy(phrase, words=words)
+    except ValueError as exc:
+        result["error"] = str(exc)
