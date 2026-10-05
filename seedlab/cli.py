@@ -71,3 +71,7 @@ def _entropy_from_args(args):
 
 
 def _phrase_from_args(args):
+    if args.inspect:
+        payload = json.loads(open(args.inspect, encoding="utf8").read())
+        phrase = payload.get("mnemonic")
+        if not isinstance(phrase, str) or not phrase.strip():
