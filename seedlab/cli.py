@@ -75,3 +75,6 @@ def _phrase_from_args(args):
         payload = json.loads(open(args.inspect, encoding="utf8").read())
         phrase = payload.get("mnemonic")
         if not isinstance(phrase, str) or not phrase.strip():
+            raise ValueError("fixture does not contain a mnemonic phrase")
+        return phrase
+    return core.entropy_to_mnemonic(_entropy_from_args(args))
