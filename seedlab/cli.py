@@ -78,3 +78,7 @@ def _phrase_from_args(args):
             raise ValueError("fixture does not contain a mnemonic phrase")
         return phrase
     return core.entropy_to_mnemonic(_entropy_from_args(args))
+
+
+def main(argv=None):
+    parser = build_parser()
