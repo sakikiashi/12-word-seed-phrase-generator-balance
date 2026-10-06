@@ -82,3 +82,6 @@ def _phrase_from_args(args):
 
 def main(argv=None):
     parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.mode == "inspect":
+        if not args.inspect:
