@@ -77,3 +77,6 @@ def validate_phrase(phrase, words=None):
         entropy = mnemonic_to_entropy(phrase, words=words)
     except ValueError as exc:
         result["error"] = str(exc)
+        return result
+    result["valid"] = True
+    result["entropy_bits"] = len(entropy) * 8
