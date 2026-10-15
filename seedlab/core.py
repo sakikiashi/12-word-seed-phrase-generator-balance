@@ -80,3 +80,7 @@ def validate_phrase(phrase, words=None):
         return result
     result["valid"] = True
     result["entropy_bits"] = len(entropy) * 8
+    return result
+
+
+def derive_seed(phrase, pass_value=""):
