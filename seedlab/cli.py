@@ -85,3 +85,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.mode == "inspect":
         if not args.inspect:
+            parser.error("--inspect <path> is required in inspect mode")
+        summary = core.inspect_fixture(args.inspect)
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
