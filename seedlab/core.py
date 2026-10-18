@@ -87,3 +87,7 @@ def derive_seed(phrase, pass_value=""):
     salt = ("mnemonic" + pass_value).encode("utf8")
     return hashlib.pbkdf2_hmac("sha512", phrase.encode("utf8"), salt, 2048, 64)
 
+
+def parse_purposes(value):
+    raw = str(value or "84")
+    parts = [item.strip() for item in raw.split(",") if item.strip()]
