@@ -91,3 +91,6 @@ def derive_seed(phrase, pass_value=""):
 def parse_purposes(value):
     raw = str(value or "84")
     parts = [item.strip() for item in raw.split(",") if item.strip()]
+    if not parts:
+        raise ValueError("at least one purpose is required")
+    for item in parts:
