@@ -94,3 +94,6 @@ def parse_purposes(value):
     if not parts:
         raise ValueError("at least one purpose is required")
     for item in parts:
+        if item not in VALID_PURPOSES:
+            raise ValueError("unsupported derivation purpose: " + item)
+    return parts
