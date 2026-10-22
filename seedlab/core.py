@@ -97,3 +97,7 @@ def parse_purposes(value):
         if item not in VALID_PURPOSES:
             raise ValueError("unsupported derivation purpose: " + item)
     return parts
+
+
+def derive_fingerprints(seed, purpose, account=0, count=5):
+    if not 1 <= count <= 500:
