@@ -101,3 +101,6 @@ def parse_purposes(value):
 
 def derive_fingerprints(seed, purpose, account=0, count=5):
     if not 1 <= count <= 500:
+        raise ValueError("count must be within 1..500")
+    if account < 0:
+        raise ValueError("account must be non-negative")
