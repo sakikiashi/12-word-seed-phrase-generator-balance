@@ -104,3 +104,7 @@ def derive_fingerprints(seed, purpose, account=0, count=5):
         raise ValueError("count must be within 1..500")
     if account < 0:
         raise ValueError("account must be non-negative")
+    prefix = ("purpose=%s;account=%d;index=" % (purpose, account)).encode("utf8")
+    rows = []
+    for index in range(count):
+        material = prefix + str(index).encode("ascii") + b";" + seed
