@@ -89,3 +89,6 @@ def main(argv=None):
         summary = core.inspect_fixture(args.inspect)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
+    if args.mode == "verify":
+        if not args.inspect:
+            parser.error("--inspect <path> is required in verify mode")
