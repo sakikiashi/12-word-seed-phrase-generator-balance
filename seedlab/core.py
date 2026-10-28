@@ -108,3 +108,6 @@ def derive_fingerprints(seed, purpose, account=0, count=5):
     rows = []
     for index in range(count):
         material = prefix + str(index).encode("ascii") + b";" + seed
+        rows.append(
+            {
+                "purpose": purpose,
