@@ -92,3 +92,7 @@ def main(argv=None):
     if args.mode == "verify":
         if not args.inspect:
             parser.error("--inspect <path> is required in verify mode")
+        summary = core.inspect_fixture(args.inspect)
+        valid = bool(summary.get("validation", {}).get("valid"))
+        print("verify:", "valid" if valid else "invalid")
+        return 0 if valid else 1
