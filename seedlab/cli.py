@@ -96,3 +96,6 @@ def main(argv=None):
         valid = bool(summary.get("validation", {}).get("valid"))
         print("verify:", "valid" if valid else "invalid")
         return 0 if valid else 1
+    phrase = _phrase_from_args(args)
+    purposes = core.parse_purposes(args.purpose)
+    manifest = core.build_manifest(
