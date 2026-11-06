@@ -99,3 +99,7 @@ def main(argv=None):
     phrase = _phrase_from_args(args)
     purposes = core.parse_purposes(args.purpose)
     manifest = core.build_manifest(
+        phrase,
+        purposes,
+        account=args.account,
+        count=args.count,
