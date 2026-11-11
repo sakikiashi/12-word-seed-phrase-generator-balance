@@ -103,3 +103,6 @@ def main(argv=None):
         purposes,
         account=args.account,
         count=args.count,
+        include_mnemonic=args.emit_mnemonic,
+        probe=args.probe,
+    )
