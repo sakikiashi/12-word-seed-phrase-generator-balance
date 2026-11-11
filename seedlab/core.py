@@ -115,3 +115,6 @@ def derive_fingerprints(seed, purpose, account=0, count=5):
                 "index": index,
                 "fingerprint": hashlib.sha256(material).hexdigest()[:16],
             }
+        )
+    return rows
+
