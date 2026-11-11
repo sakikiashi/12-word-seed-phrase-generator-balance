@@ -118,3 +118,6 @@ def derive_fingerprints(seed, purpose, account=0, count=5):
         )
     return rows
 
+
+def probe_balance(fingerprint):
+    """Offline placeholder: never performs network requests."""
