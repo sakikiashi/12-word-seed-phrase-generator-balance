@@ -106,3 +106,7 @@ def main(argv=None):
         include_mnemonic=args.emit_mnemonic,
         probe=args.probe,
     )
+    if args.export:
+        target = core.write_manifest(manifest, args.export)
+        print("manifest:", target)
+    if args.mode in ("generate", "derive", "probe"):
