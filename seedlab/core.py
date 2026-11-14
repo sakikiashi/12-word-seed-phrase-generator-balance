@@ -121,3 +121,7 @@ def derive_fingerprints(seed, purpose, account=0, count=5):
 
 def probe_balance(fingerprint):
     """Offline placeholder: never performs network requests."""
+    return {"fingerprint": fingerprint, "checked": False, "balance": 0, "mode": "offline"}
+
+
+def build_manifest(phrase, purposes, account, count, include_mnemonic=False, probe=False):
