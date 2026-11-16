@@ -110,3 +110,6 @@ def main(argv=None):
         target = core.write_manifest(manifest, args.export)
         print("manifest:", target)
     if args.mode in ("generate", "derive", "probe"):
+        print("mode:", args.mode)
+        print("words:", len(phrase.split()))
+        print("entries:", len(manifest["entries"]))
