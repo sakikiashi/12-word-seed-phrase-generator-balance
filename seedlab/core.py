@@ -125,3 +125,6 @@ def probe_balance(fingerprint):
 
 
 def build_manifest(phrase, purposes, account, count, include_mnemonic=False, probe=False):
+    seed = derive_seed(phrase)
+    rows = []
+    for purpose in purposes:
