@@ -113,3 +113,7 @@ def main(argv=None):
         print("mode:", args.mode)
         print("words:", len(phrase.split()))
         print("entries:", len(manifest["entries"]))
+        print("seed_digest:", manifest["seed_sha256_prefix"])
+        if args.emit_mnemonic:
+            print("mnemonic:", phrase)
+        if args.probe:
