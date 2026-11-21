@@ -128,3 +128,7 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
     seed = derive_seed(phrase)
     rows = []
     for purpose in purposes:
+        entries = derive_fingerprints(seed, purpose, account=account, count=count)
+        if probe:
+            for entry in entries:
+                entry["probe"] = probe_balance(entry["fingerprint"])
