@@ -117,3 +117,6 @@ def main(argv=None):
         if args.emit_mnemonic:
             print("mnemonic:", phrase)
         if args.probe:
+            print("probe: offline-disabled")
+    if args.mode == "verify":
+        validation = core.validate_phrase(phrase)
