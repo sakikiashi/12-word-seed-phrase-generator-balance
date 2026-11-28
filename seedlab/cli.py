@@ -120,3 +120,7 @@ def main(argv=None):
             print("probe: offline-disabled")
     if args.mode == "verify":
         validation = core.validate_phrase(phrase)
+        print(json.dumps(validation, sort_keys=True))
+        return 0 if validation["valid"] else 1
+    return 0
+
