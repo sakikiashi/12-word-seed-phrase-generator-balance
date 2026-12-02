@@ -132,3 +132,6 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
         if probe:
             for entry in entries:
                 entry["probe"] = probe_balance(entry["fingerprint"])
+        rows.extend(entries)
+    manifest = {
+        "schema": "seedlab-manifest-1",
