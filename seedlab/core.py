@@ -135,3 +135,7 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
         rows.extend(entries)
     manifest = {
         "schema": "seedlab-manifest-1",
+        "word_count": len(phrase.split()),
+        "account": account,
+        "count": count,
+        "purposes": list(purposes),
