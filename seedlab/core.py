@@ -139,3 +139,6 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
         "account": account,
         "count": count,
         "purposes": list(purposes),
+        "entries": rows,
+        "seed_sha256_prefix": hashlib.sha256(seed).hexdigest()[:16],
+    }
