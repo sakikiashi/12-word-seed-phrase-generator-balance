@@ -142,3 +142,6 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
         "entries": rows,
         "seed_sha256_prefix": hashlib.sha256(seed).hexdigest()[:16],
     }
+    if include_mnemonic:
+        manifest["mnemonic"] = phrase
+    return manifest
