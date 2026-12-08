@@ -149,3 +149,6 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
 
 def write_manifest(manifest, destination):
     target = Path(destination)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf8")
+    return target
