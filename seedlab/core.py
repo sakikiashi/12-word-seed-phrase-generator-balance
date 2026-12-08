@@ -145,3 +145,7 @@ def build_manifest(phrase, purposes, account, count, include_mnemonic=False, pro
     if include_mnemonic:
         manifest["mnemonic"] = phrase
     return manifest
+
+
+def write_manifest(manifest, destination):
+    target = Path(destination)
