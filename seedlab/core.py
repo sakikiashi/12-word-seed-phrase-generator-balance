@@ -152,3 +152,7 @@ def write_manifest(manifest, destination):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf8")
     return target
+
+
+def inspect_fixture(path):
+    payload = json.loads(Path(path).read_text(encoding="utf8"))
