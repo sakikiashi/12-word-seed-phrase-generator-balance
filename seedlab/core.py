@@ -156,3 +156,6 @@ def write_manifest(manifest, destination):
 
 def inspect_fixture(path):
     payload = json.loads(Path(path).read_text(encoding="utf8"))
+    if not isinstance(payload, dict):
+        raise ValueError("fixture root must be a JSON object")
+    result = {
