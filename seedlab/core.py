@@ -159,3 +159,7 @@ def inspect_fixture(path):
     if not isinstance(payload, dict):
         raise ValueError("fixture root must be a JSON object")
     result = {
+        "keys": sorted(payload.keys()),
+        "has_mnemonic": isinstance(payload.get("mnemonic"), str),
+        "entry_count": len(payload.get("entries") or []),
+    }
