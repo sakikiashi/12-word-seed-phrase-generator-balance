@@ -163,3 +163,6 @@ def inspect_fixture(path):
         "has_mnemonic": isinstance(payload.get("mnemonic"), str),
         "entry_count": len(payload.get("entries") or []),
     }
+    if result["has_mnemonic"]:
+        result["validation"] = validate_phrase(payload["mnemonic"])
+    return result
